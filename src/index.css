@@ -1,5 +1,79 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;0,1000;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900;1,1000&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap");
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-nunito antialiased text-slate-700 dark:text-slate-200;
+  }
+
+  ::selection {
+    @apply bg-brand-500/30 text-brand-900 dark:text-white;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply text-brand-600 dark:text-brand-400 font-semibold text-sm uppercase tracking-widest;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-slate-900 dark:text-white;
+  }
+
+  .section-desc {
+    @apply text-slate-500 dark:text-slate-400 max-w-2xl text-center leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700
+      text-white font-semibold px-6 py-3 rounded-xl
+      transition-all duration-300 hover:shadow-card-hover hover:-translate-y-0.5
+      focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2
+      dark:focus:ring-offset-slate-900;
+  }
+
+  .card {
+    @apply bg-white dark:bg-slate-800/60 rounded-2xl border border-slate-100
+      dark:border-slate-700/50 shadow-card transition-all duration-300
+      hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-600
+      bg-white dark:bg-slate-800 text-slate-800 dark:text-white
+      placeholder:text-slate-400 dark:placeholder:text-slate-500
+      transition-all duration-200
+      focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-600 to-violet-500 bg-clip-text text-transparent;
+  }
+
+  .hero-gradient {
+  background: linear-gradient(
+    135deg,
+    #eef2ff 0%,
+    #e0e7ff 40%,
+    #f8fafc 100%
+  );
+}
+
+  .dark .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      #0f172a 0%,
+      #1e1b4b 50%,
+      #0f172a 100%
+    );
+  }
+}
